@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Calculator</h2>
+
+    <input type="text" id="display" placeholder="0" readonly>
+
+    <div class="buttons">
+
+        <button class="btn clear" onclick="clearDisplay()">C</button>
+        <button class="btn" onclick="deleteLast()">⌫</button>
+        <button class="btn" onclick="append('%')">%</button>
+        <button class="btn op" onclick="append('/')">/</button>
+
+        <button class="btn" onclick="append('7')">7</button>
+        <button class="btn" onclick="append('8')">8</button>
+        <button class="btn" onclick="append('9')">9</button>
+        <button class="btn op" onclick="append('*')">*</button>
+
+        <button class="btn" onclick="append('4')">4</button>
+        <button class="btn" onclick="append('5')">5</button>
+        <button class="btn" onclick="append('6')">6</button>
+        <button class="btn op" onclick="append('-')">-</button>
+
+        <button class="btn" onclick="append('1')">1</button>
+        <button class="btn" onclick="append('2')">2</button>
+        <button class="btn" onclick="append('3')">3</button>
+        <button class="btn op" onclick="append('+')">+</button>
+
+        <button class="btn zero" onclick="append('0')">0</button>
+        <button class="btn" onclick="append('.')">.</button>
+        <button class="btn equal" onclick="calculate()">=</button>
+
+    </div>
+</div>
+
+
+<script>
+const display = document.getElementById("display");
+
+function append(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Error";
+    }
+}
+
+// Keyboard input support
+document.addEventListener("keydown", (event) => {
+    const key = event.key;
+
+    if ("0123456789+-*/.%".includes(key)) {
+        append(key);
+    } else if (key === "Enter") {
+        calculate();
+    } else if (key === "Backspace") {
+        deleteLast();
+    } else if (key.toLowerCase() === "c") {
+        clearDisplay();
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify Player</title>
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="player">
+        <img id="cover" class="cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4">
+
+
+        <h2 id="song-title">Song Title</h2>
+        <p id="song-artist">Artist Name</p>
+
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress" value="0">
+            <span id="duration">0:00</span>
+        </div>
+
+        <div class="controls">
+            <button id="prev">⏮</button>
+            <button id="play" class="play-btn">▶</button>
+            <button id="next">⏭</button>
+        </div>
+
+        <label>Volume</label>
+        <input type="range" id="volume" min="0" max="1" step="0.1">
+    </div>
+
+    <div class="playlist">
+        <h3>Playlist</h3>
+        <ul id="song-list"></ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div class="container">
+    <div class="header">
+        <h1 >Image Gallery</h1>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+        <button onclick="filterImages('all')" class="active">All</button>
+        <button onclick="filterImages('nature')">Nature</button>
+        <button onclick="filterImages('animals')">Animals</button>
+        <button onclick="filterImages('travel')">Travel</button>
+    </div>
+
+    <!-- Gallery -->
+    <div id="gallery" class="gallery">
+        <div class="item nature"><img src="images/nature1.jpg"></div>
+
+        <div class="item animals"><img src="images/animal1.jpg"></div>
+        <div class="item animals"><img src="images/animal2.jpg"></div>
+
+        <div class="item travel"><img src="images/travel1.jpg"></div>
+        <div class="item travel"><img src="images/travel2.jpg"></div>
+    </div>
+
+    
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+    <button id="prev" class="nav">&lt;</button>
+    <img id="lightbox-img" src="">
+    <button id="next" class="nav">&gt;</button>
+    <button id="close" class="close">✕</button>
+</div>
+
+<script>
+const galleryItems = document.querySelectorAll(".item");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+let currentIndex = 0;
+
+// Filter Function
+function filterImages(category) {
+    galleryItems.forEach(item => {
+        item.style.display = (category === "all" || item.classList.contains(category))
+            ? "block" : "none";
+    });
+
+    document.querySelectorAll(".filter-buttons button").forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+}
+
+// Lightbox open
+document.querySelectorAll(".item img").forEach((img, index) => {
+    img.addEventListener("click", () => {
+        currentIndex = index;
+        lightboxImg.src = img.src;
+        lightbox.style.display = "flex";
+    });
+});
+
+// Navigation
+document.getElementById("prev").onclick = () => navigate(-1);
+document.getElementById("next").onclick = () => navigate(1);
+
+function navigate(direction) {
+    currentIndex = (currentIndex + direction + galleryItems.length) % galleryItems.length;
+    lightboxImg.src = galleryItems[currentIndex].querySelector("img").src;
+}
+
+// Close Lightbox
+document.getElementById("close").onclick = () => lightbox.style.display = "none";
+lightbox.onclick = e => { if(e.target === lightbox) lightbox.style.display = "none"; }
+</script>
+
+</body>
+</html>
